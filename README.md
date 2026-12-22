@@ -1,13 +1,13 @@
 # fbonsai
 
-A terminal file explorer that grows your directories as an ASCII bonsai.
+A terminal file explorer that grows your directories as an ASCII bonsai.\
 Inspired by [cbonsai](https://gitlab.com/jallbrit/cbonsai).
 
 ![fbonsai demo](demo/fbonsai.gif)
 
-The pot is the directory you are in, every branch is a subdirectory, and the crown at the top holds the files. 
-Climb up a branch to enter it, climb down to go back. 
-The leaves sway slowlyin the wind.
+The pot is the directory you are in, every branch is a subdirectory, and the crown at the top holds the files.\
+Climb up a branch to enter it, climb down to go back.\
+The leaves sway slowly in the wind.
 
 ![fbonsai screenshot](demo/screenshot.png)
 
@@ -24,8 +24,8 @@ fbonsai ~
 
 Or run it without installing: `PYTHONPATH=src python3 -m fbonsai ~`
 
-To land in the last directory when you quit, add this to `~/.bashrc` or `~/.zshrc`
-and use `fb` (`q` quits and cd's there, `Q` just quits):
+To land in the last directory when you quit, add this to `~/.bashrc` or `~/.zshrc` and use `fb`.\
+`q` quits and cd's there, `Q` just quits.
 
 ```sh
 eval "$(fbonsai --shell-init bash)"   # or zsh; fish: fbonsai --shell-init fish | source
