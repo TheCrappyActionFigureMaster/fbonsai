@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fbonsai"
+dynamic = ["version"]
+description = "A terminal file explorer that grows your directories as an ASCII bonsai"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+authors = [{ name = "fbonsai contributors" }]
+keywords = ["file-manager", "tui", "terminal", "curses", "bonsai", "ascii-art", "ranger"]
+classifiers = [
+  "Environment :: Console :: Curses",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Filesystems",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis", "pyte", "ruff"]
+
+[project.scripts]
+fbonsai = "fbonsai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TheCrappyActionFigureMaster/fbonsai"
+
+[tool.hatch.version]
+path = "src/fbonsai/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fbonsai"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

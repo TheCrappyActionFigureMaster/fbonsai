@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest hypothesis pyte
+      - run: sudo apt-get install -y zsh fish
+      - run: python -m pytest -q
+      - name: smoke --print on several TERMs
+        run: |
+          for t in xterm-256color linux vt100; do
+            TERM=$t PYTHONPATH=src python -m fbonsai --print --width 80 --color always / >/dev/null
+          done

@@ -1,0 +1,28 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write   # PyPI Trusted Publishing (configure the publisher on pypi.org first)
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build
+      - run: python -m build            # sdist + wheel -> dist/
+      - name: single-file zipapp -> release/
+        run: |
+          mkdir -p zipsrc release && cp -r src/fbonsai zipsrc/
+          python -m zipapp zipsrc -p '/usr/bin/env python3' -m 'fbonsai.cli:main' -c -o release/fbonsai.pyz
+          cp dist/* release/
+          (cd release && sha256sum * > SHA256SUMS)
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

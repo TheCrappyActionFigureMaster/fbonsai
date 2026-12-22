@@ -1,0 +1,23 @@
+# Maintainer: YOUR NAME <you at example dot com>
+pkgname=fbonsai
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A terminal file explorer that grows your directories as an ASCII bonsai"
+arch=('any')
+url="https://github.com/TheCrappyActionFigureMaster/fbonsai"
+license=('MIT')
+depends=('python')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+source=("https://files.pythonhosted.org/packages/source/f/fbonsai/fbonsai-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "fbonsai-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "fbonsai-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
