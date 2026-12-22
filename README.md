@@ -1,12 +1,13 @@
-# fbonsai 🌳
+# fbonsai
 
 A terminal file explorer that grows your directories as an ASCII bonsai.
+Inspired by [cbonsai](https://gitlab.com/jallbrit/cbonsai).
 
 ![fbonsai demo](demo/fbonsai.gif)
 
-The pot is the directory you are in, every branch is a subdirectory, and the crown at the top
-holds the files. Climb up a branch to enter it, climb down to go back. The leaves sway slowly
-in the wind.
+The pot is the directory you are in, every branch is a subdirectory, and the crown at the top holds the files. 
+Climb up a branch to enter it, climb down to go back. 
+The leaves sway slowlyin the wind.
 
 ![fbonsai screenshot](demo/screenshot.png)
 
@@ -47,7 +48,4 @@ eval "$(fbonsai --shell-init bash)"   # or zsh; fish: fbonsai --shell-init fish 
 `fbonsai --print DIR` prints the bonsai to stdout, like `tree`.
 
 ## Credits
-
-Inspired by [cbonsai](https://gitlab.com/jallbrit/cbonsai).
-
 MIT License.
