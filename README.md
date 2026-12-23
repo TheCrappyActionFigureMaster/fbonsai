@@ -47,5 +47,5 @@ eval "$(fbonsai --shell-init bash)"   # or zsh; fish: fbonsai --shell-init fish 
 
 `fbonsai --print DIR` prints the bonsai to stdout, like `tree`.
 
-## Credits
+## License
 MIT License.
